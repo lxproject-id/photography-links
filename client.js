@@ -1,5 +1,7 @@
 
-const SCRIPT_URL = "MASUKKAN_URL_WEB_APP_ANDA";
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyAygvPOs2WGH2SM1Iv0KBGQT7R-Ffz3mhAkxZbDG5tS68ghGBgeTSYeUxUt1RElwXt/exec";
+
 
 const form = document.getElementById("clientForm");
 const gallery = document.getElementById("photoGallery");
