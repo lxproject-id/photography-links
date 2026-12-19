@@ -81,3 +81,206 @@ footer{margin-top:auto;padding-top:20px;color:#999;font-size:8px;letter-spacing:
 
 .social-icon{display:block;width:19px;height:19px;flex:0 0 19px}
 .social-label{display:block;font-size:8px;line-height:10px;font-weight:500;letter-spacing:.2px;white-space:nowrap;color:#fff;text-shadow:0 1px 4px #000}
+
+/* =================================
+   LX PROJECT - STACK COLLAGE
+   PORTRAIT SLIDESHOW
+================================= */
+
+.slideshow {
+    width: 100%;
+    margin: 18px 0 14px;
+    perspective: 1000px;
+    touch-action: pan-y;
+}
+
+.slides {
+    height: 260px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    outline: none;
+    isolation: isolate;
+}
+
+/* Semua kartu foto */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 44%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    border: 1px solid #ffffff35;
+    box-shadow: 0 8px 22px #000b;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateX(-50%) scale(.65);
+    transition:
+        transform .65s cubic-bezier(.22,.75,.25,1),
+        opacity .55s ease,
+        filter .55s ease;
+
+    will-change: transform, opacity;
+}
+
+/* Foto utama */
+.slide.active {
+    opacity: 1;
+    z-index: 5;
+    transform: translateX(-50%) scale(1);
+    filter: brightness(1);
+    pointer-events: auto;
+}
+
+/* Foto kiri dekat */
+.slide.prev {
+    opacity: .85;
+    z-index: 4;
+    transform: translateX(calc(-50% - 29%)) scale(.84);
+    filter: brightness(.72);
+}
+
+/* Foto kanan dekat */
+.slide.next {
+    opacity: .85;
+    z-index: 4;
+    transform: translateX(calc(-50% + 29%)) scale(.84);
+    filter: brightness(.72);
+}
+
+/* Foto kiri paling luar */
+.slide.prev-2 {
+    opacity: .55;
+    z-index: 2;
+    transform: translateX(calc(-50% - 53%)) scale(.70);
+    filter: brightness(.48);
+}
+
+/* Foto kanan paling luar */
+.slide.next-2 {
+    opacity: .55;
+    z-index: 2;
+    transform: translateX(calc(-50% + 53%)) scale(.70);
+    filter: brightness(.48);
+}
+
+/* Lapisan gelap bagian bawah */
+.slide-shade {
+    position: absolute;
+    z-index: 6;
+    inset: 55% 0 0;
+    background: linear-gradient(
+        transparent,
+        #000b
+    );
+    pointer-events: none;
+}
+
+/* Judul slideshow */
+.slide-caption {
+    position: absolute;
+    z-index: 7;
+    left: 12px;
+    bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-shadow: 0 2px 7px #000;
+}
+
+.eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #eee;
+}
+
+.slide-caption strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Nomor koleksi */
+.slide-count {
+    position: absolute;
+    z-index: 7;
+    right: 10px;
+    top: 9px;
+    font-size: 7px;
+    letter-spacing: 1px;
+    background: #0008;
+    padding: 5px 7px;
+    border-radius: 10px;
+}
+
+/* Navigasi dots */
+.dots {
+    position: absolute;
+    z-index: 8;
+    bottom: 10px;
+    right: 11px;
+    display: flex;
+    gap: 5px;
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #ffffff80;
+    cursor: pointer;
+    transition: width .25s, background .25s;
+}
+
+.dot.active {
+    width: 15px;
+    background: #fff;
+}
+
+/* Tampilan smartphone */
+@media (max-width: 430px) {
+    .slides {
+        height: 245px;
+    }
+
+    .slide {
+        width: 45%;
+        border-radius: 10px;
+    }
+
+    .slide.prev {
+        transform: translateX(calc(-50% - 29%)) scale(.82);
+    }
+
+    .slide.next {
+        transform: translateX(calc(-50% + 29%)) scale(.82);
+    }
+
+    .slide.prev-2 {
+        transform: translateX(calc(-50% - 53%)) scale(.68);
+    }
+
+    .slide.next-2 {
+        transform: translateX(calc(-50% + 53%)) scale(.68);
+    }
+}
+
+@media (min-width: 600px) {
+    .slides {
+        height: 280px;
+    }
+}
+
+/* Aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+    .slide {
+        transition: none;
+    }
+}
