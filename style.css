@@ -37,3 +37,9 @@ body{margin:0;min-height:100vh;background:#292929;color:#f7f7f7;font-family:"DM 
 footer{margin-top:auto;padding-top:20px;color:#999;font-size:8px;letter-spacing:1.2px}
 @media(min-width:600px){.page{padding-left:18px;padding-right:18px}.hero{height:260px;width:calc(100% + 36px)}.slides{height:220px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
+
+/* Official FotoYu logo supplied by the site owner */
+.social.FotoYu{width:22px;height:22px}
+.fotoyu-logo{display:block;width:22px;height:22px;object-fit:cover;border-radius:4px;transition:transform .22s ease,filter .22s ease}
+.social.FotoYu:hover .fotoyu-logo,.social.FotoYu:focus-visible .fotoyu-logo,.social.FotoYu:active .fotoyu-logo{transform:scale(1.06);filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 7px rgba(255,255,255,.55))}
+@media(prefers-reduced-motion:reduce){.fotoyu-logo{transition:none}}
