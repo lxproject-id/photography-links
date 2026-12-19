@@ -25,6 +25,12 @@ let currentPhotoIndex = 0;
 let touchStartX = 0;
 let touchStartY = 0;
 
+const selectedCount = document.getElementById("selectedCount");
+const selectAllMedia = document.getElementById("selectAllMedia");
+const clearSelection = document.getElementById("clearSelection");
+const downloadSelected = document.getElementById("downloadSelected");
+
+const selectedMediaIds = new Set();
 // ===================================
 // MENGAMBIL DATA DARI GOOGLE APPS SCRIPT
 // ===================================
@@ -78,6 +84,94 @@ function getFilteredPhotos() {
       (activeFilter === "all" || activeFilter === "image");
   });
 }
+
+
+// ===================================
+// CHECKLIST DAN DOWNLOAD MEDIA
+// ===================================
+
+function getMediaKey(item) {
+  return String(item.id);
+}
+
+function getFilteredMedia() {
+  return allMedia.filter(item => {
+    if (activeFilter === "all") return true;
+    return item.type === activeFilter;
+  });
+}
+
+function updateSelectionUI() {
+  selectedCount.textContent =
+    `${selectedMediaIds.size} media dipilih`;
+
+  downloadSelected.disabled =
+    selectedMediaIds.size === 0;
+
+  document.querySelectorAll(".media-select-input").forEach(input => {
+    input.checked = selectedMediaIds.has(input.dataset.mediaKey);
+  });
+}
+
+selectAllMedia.addEventListener("click", () => {
+  getFilteredMedia().forEach(item => {
+    selectedMediaIds.add(getMediaKey(item));
+  });
+
+  updateSelectionUI();
+});
+
+clearSelection.addEventListener("click", () => {
+  selectedMediaIds.clear();
+  updateSelectionUI();
+});
+
+// DOWNLOAD FOTO DAN VIDEO
+downloadSelected.addEventListener("click", () => {
+  const selected = allMedia.filter(item =>
+    selectedMediaIds.has(getMediaKey(item))
+  );
+
+  if (selected.length === 0) return;
+
+  const downloadable = selected.filter(item => item.id);
+
+  if (downloadable.length === 0) {
+    statusMessage.textContent =
+      "ID file tidak tersedia untuk diunduh.";
+    return;
+  }
+
+  downloadSelected.disabled = true;
+
+  statusMessage.textContent =
+    `Menyiapkan ${downloadable.length} file untuk diunduh...`;
+
+  downloadable.forEach((item, index) => {
+    setTimeout(() => {
+      const link = document.createElement("a");
+
+      link.href =
+        "https://drive.google.com/uc?export=download&id=" +
+        encodeURIComponent(item.id);
+
+      link.download = item.name || "media";
+      link.rel = "noopener";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      if (index === downloadable.length - 1) {
+        statusMessage.textContent =
+          `Permintaan download ${downloadable.length} file telah dikirim.`;
+
+        downloadSelected.disabled = false;
+      }
+    }, index * 1200);
+  });
+});
+
 
 // ===================================
 // MEMBUKA SLIDESHOW
@@ -177,6 +271,36 @@ function renderGallery() {
     const card = document.createElement("div");
     card.className = "media-card";
 
+    const selectLabel = document.createElement("label");
+selectLabel.className = "media-select";
+
+const checkbox = document.createElement("input");
+checkbox.type = "checkbox";
+checkbox.className = "media-select-input";
+checkbox.dataset.mediaKey = getMediaKey(item);
+
+checkbox.checked = selectedMediaIds.has(getMediaKey(item));
+
+checkbox.addEventListener("click", e => {
+  e.stopPropagation();
+});
+
+checkbox.addEventListener("change", () => {
+  const key = getMediaKey(item);
+
+  if (checkbox.checked) {
+    selectedMediaIds.add(key);
+  } else {
+    selectedMediaIds.delete(key);
+  }
+
+  updateSelectionUI();
+});
+
+selectLabel.appendChild(checkbox);
+card.appendChild(selectLabel);
+    
+
     if (item.type === "image") {
       const img = document.createElement("img");
 
@@ -211,6 +335,7 @@ function renderGallery() {
     card.appendChild(caption);
     gallery.appendChild(card);
   });
+  updateSelectionUI();
 }
 
 // ===================================
@@ -249,6 +374,8 @@ form.addEventListener("submit", async function(e) {
 
   gallery.innerHTML = "";
   allMedia = [];
+  selectedMediaIds.clear();
+  updateSelectionUI();
 
   statusMessage.textContent = "Sedang mencari galeri Anda...";
   button.disabled = true;
