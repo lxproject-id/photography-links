@@ -14,18 +14,26 @@
   border-radius: 8px;
 }
 
+/* FOTO DAN VIDEO: RASIO 3:2 */
 .media-card img,
 .media-card iframe {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   border: 0;
-  object-fit: cover;
   background: #080a0d;
 }
 
+/* FOTO ORIGINAL, TIDAK DIPOTONG */
 .media-card img {
+  height: auto;
+  object-fit: contain;
   cursor: pointer;
+}
+
+/* VIDEO */
+.media-card iframe {
+  height: auto;
 }
 
 .media-caption {
