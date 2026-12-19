@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171c24">
+  <title>Client Gallery | LX Project</title>
+  <link rel="stylesheet" href="client.css">
+</head>
+
+<body>
+  <main class="client-page">
+
+    <header class="client-header">
+      <a href="index.html" class="brand">LX PROJECT</a>
+      <span>PRIVATE CLIENT GALLERY</span>
+    </header>
+
+    <section class="access-panel">
+      <h1>Your Photo Collection</h1>
+      <p>Masukkan nama Anda untuk melihat koleksi foto.</p>
+
+      <form id="clientForm">
+        <input
+          type="text"
+          id="clientName"
+          placeholder="Masukkan nama Client..."
+          autocomplete="off"
+          required>
+
+        <button type="submit" id="accessButton">
+          AKSES FOTO
+        </button>
+      </form>
+
+      <p id="statusMessage"></p>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-heading">
+        <h2 id="galleryTitle">YOUR GALLERY</h2>
+        <span id="photoCount"></span>
+      </div>
+
+      <div id="photoGallery" class="photo-gallery"></div>
+    </section>
+
+    <footer>
+      © 2026 LX Project Photography
+    </footer>
+
+  </main>
+
+  <div id="photoViewer" class="photo-viewer">
+    <button id="closeViewer" class="close-viewer">×</button>
+    <img id="viewerImage" src="" alt="Foto Client">
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
