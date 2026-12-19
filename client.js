@@ -12,9 +12,9 @@ let allMedia = [];
 let activeFilter = "all";
 let requestNumber = 0;
 
-// =====================================
+// ===================================
 // MENGAMBIL DATA DARI GOOGLE APPS SCRIPT
-// =====================================
+// ===================================
 
 function loadClientGallery(name) {
   return new Promise((resolve, reject) => {
@@ -29,7 +29,6 @@ function loadClientGallery(name) {
 
     function finish() {
       if (finished) return;
-
       finished = true;
       clearTimeout(timeout);
       delete window[callbackName];
@@ -56,9 +55,9 @@ function loadClientGallery(name) {
   });
 }
 
-// =====================================
+// ===================================
 // MENAMPILKAN FOTO DAN VIDEO
-// =====================================
+// ===================================
 
 function renderGallery() {
   gallery.innerHTML = "";
@@ -69,8 +68,7 @@ function renderGallery() {
   });
 
   if (filteredMedia.length === 0) {
-    gallery.textContent =
-      "Tidak ada media dalam kategori ini.";
+    gallery.textContent = "Tidak ada media dalam kategori ini.";
     return;
   }
 
@@ -78,7 +76,6 @@ function renderGallery() {
     const card = document.createElement("div");
     card.className = "media-card";
 
-    // TAMPILAN FOTO
     if (item.type === "image") {
       const img = document.createElement("img");
 
@@ -92,10 +89,8 @@ function renderGallery() {
       });
 
       card.appendChild(img);
-    }
 
-    // TAMPILAN VIDEO
-    else if (item.type === "video") {
+    } else if (item.type === "video") {
       const frame = document.createElement("iframe");
 
       frame.src = item.previewUrl;
@@ -116,18 +111,18 @@ function renderGallery() {
   });
 }
 
-// =====================================
-// FILTER ALL / FOTO / VIDEO
-// =====================================
+// ===================================
+// TOMBOL FILTER ALL / FOTO / VIDEO
+// ===================================
 
 filterButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     activeFilter = btn.dataset.filter;
 
-    filterButtons.forEach(filterBtn => {
-      filterBtn.classList.toggle(
+    filterButtons.forEach(button => {
+      button.classList.toggle(
         "active",
-        filterBtn === btn
+        button === btn
       );
     });
 
@@ -135,25 +130,21 @@ filterButtons.forEach(btn => {
   });
 });
 
-// =====================================
-// PROSES PENCARIAN GALERI CLIENT
-// =====================================
+// ===================================
+// PROSES AKSES GALERI CLIENT
+// ===================================
 
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const name = document
-    .getElementById("clientName")
-    .value.trim();
+  const name = document.getElementById("clientName").value.trim();
 
   if (!name) return;
 
   gallery.innerHTML = "";
   allMedia = [];
 
-  statusMessage.textContent =
-    "Sedang mencari galeri Anda...";
-
+  statusMessage.textContent = "Sedang mencari galeri Anda...";
   button.disabled = true;
 
   try {
@@ -165,11 +156,9 @@ form.addEventListener("submit", async function(e) {
       return;
     }
 
-    // SIMPAN DATA MEDIA
-    allMedia = data.media || [];
+    allMedia = Array.isArray(data.media) ? data.media : [];
     activeFilter = "all";
 
-    // AKTIFKAN FILTER ALL
     filterButtons.forEach(btn => {
       btn.classList.toggle(
         "active",
@@ -177,14 +166,12 @@ form.addEventListener("submit", async function(e) {
       );
     });
 
-    // JUDUL DAN JUMLAH MEDIA
     document.getElementById("galleryTitle").textContent =
       data.client.toUpperCase();
 
     document.getElementById("photoCount").textContent =
       `${data.totalPhotos} FOTO · ${data.totalVideos} VIDEO`;
 
-    // PERIKSA MEDIA
     if (allMedia.length === 0) {
       statusMessage.textContent =
         "Folder ditemukan, tetapi belum ada foto atau video.";
@@ -194,7 +181,6 @@ form.addEventListener("submit", async function(e) {
     statusMessage.textContent =
       `Galeri berhasil ditemukan: ${allMedia.length} file media.`;
 
-    // TAMPILKAN SEMUA MEDIA
     renderGallery();
 
   } catch (error) {
@@ -208,9 +194,9 @@ form.addEventListener("submit", async function(e) {
   }
 });
 
-// =====================================
-// TUTUP FOTO LAYAR PENUH
-// =====================================
+// ===================================
+// PENUTUP FOTO LAYAR PENUH
+// ===================================
 
 document.getElementById("closeViewer").addEventListener("click", () => {
   document.getElementById("photoViewer").classList.remove("active");
