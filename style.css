@@ -10,8 +10,8 @@ body{margin:0;min-height:100vh;background:#292929;color:#f7f7f7;font-family:"DM 
 .identity h1{font-size:16px;letter-spacing:.5px;margin:0 0 2px;font-weight:700}
 .identity p{font-size:9px;margin:0;color:#eee}
 .identity span{display:block;margin-top:5px;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#ddd}
-.socials{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:24px}
-.social{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;text-decoration:none;color:#fff;font-size:19px;font-weight:600;text-shadow:0 1px 4px #000}
+.socials{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;align-items:flex-start;gap:12px}
+.social{width:48px;min-height:34px;flex:0 0 48px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-decoration:none;color:#fff;font-size:19px;font-weight:600;text-shadow:0 1px 4px #000}
 .facebook{font-family:Arial,sans-serif;font-size:22px}
  .slideshow{width:100%;margin:14px 0 12px;perspective:1000px;touch-action:pan-y}
 .slides{height:190px;width:100%;position:relative;overflow:visible;background:transparent;outline:none;isolation:isolate}
@@ -41,3 +41,6 @@ footer{margin-top:auto;padding-top:20px;color:#999;font-size:8px;letter-spacing:
 /* FotoYu logo sized to match the 19px Instagram SVG icon */
 .social.FotoYu{width:19px;height:19px;flex-basis:19px}
 .fotoyu-logo{display:block;width:19px;height:19px;object-fit:cover;border-radius:3px}
+
+.social-icon{display:block;width:19px;height:19px;flex:0 0 19px}
+.social-label{display:block;font-size:8px;line-height:10px;font-weight:500;letter-spacing:.2px;white-space:nowrap;color:#fff;text-shadow:0 1px 4px #000}
