@@ -6,6 +6,10 @@ const form = document.getElementById("clientForm");
 const gallery = document.getElementById("photoGallery");
 const statusMessage = document.getElementById("statusMessage");
 const button = document.getElementById("accessButton");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+let allMedia = [];
+let activeFilter = "all";
 
 let requestNumber = 0;
 
@@ -49,6 +53,70 @@ function loadClientGallery(name) {
   });
 }
 
+function renderGallery() {
+  gallery.innerHTML = "";
+
+  const filteredMedia = allMedia.filter(item => {
+    if (activeFilter === "all") return true;
+    return item.type === activeFilter;
+  });
+
+  filteredMedia.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "media-card";
+
+    if (item.type === "image") {
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = item.name;
+      img.loading = "lazy";
+
+      img.addEventListener("click", () => {
+        document.getElementById("viewerImage").src = item.url;
+        document.getElementById("photoViewer").classList.add("active");
+      });
+
+      card.appendChild(img);
+
+    } else if (item.type === "video") {
+      const frame = document.createElement("iframe");
+      frame.src = item.previewUrl;
+      frame.title = item.name;
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.loading = "lazy";
+
+      card.appendChild(frame);
+    }
+
+    const caption = document.createElement("p");
+    caption.className = "media-caption";
+    caption.textContent = item.name;
+
+    card.appendChild(caption);
+    gallery.appendChild(card);
+  });
+
+  if (filteredMedia.length === 0) {
+    gallery.textContent = "Tidak ada media dalam kategori ini.";
+  }
+}
+
+filterButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeFilter = btn.dataset.filter;
+
+    filterButtons.forEach(button => {
+      button.classList.toggle(
+        "active",
+        button === btn
+      );
+    });
+
+    renderGallery();
+  });
+});
+
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
@@ -68,7 +136,15 @@ form.addEventListener("submit", async function(e) {
       return;
     }
 
-    const media = data.media || [];
+    allMedia = data.media || [];
+activeFilter = "all";
+
+filterButtons.forEach(btn => {
+  btn.classList.toggle(
+    "active",
+    btn.dataset.filter === "all"
+  );
+});
 
     document.getElementById("galleryTitle").textContent =
       data.client.toUpperCase();
@@ -85,21 +161,7 @@ form.addEventListener("submit", async function(e) {
     statusMessage.textContent =
       `Galeri berhasil ditemukan: ${media.length} file media.`;
 
-    media.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "media-card";
-
-      if (item.type === "image") {
-        const img = document.createElement("img");
-
-        img.src = item.url;
-        img.alt = item.name;
-        img.loading = "lazy";
-
-        img.addEventListener("click", () => {
-          document.getElementById("viewerImage").src = item.url;
-          document.getElementById("photoViewer").classList.add("active");
-        });
+    renderGallery();
 
         card.appendChild(img);
 
