@@ -141,3 +141,19 @@ startAuto();
 /* Tahun footer */
 document.getElementById("year").textContent =
     new Date().getFullYear();
+
+
+function openCekFoto() {
+  document.getElementById("cekFotoModal")
+    .classList.add("active");
+}
+
+function closeCekFoto() {
+  document.getElementById("cekFotoModal")
+    .classList.remove("active");
+}
+
+document.getElementById("cekFotoModal")
+  .addEventListener("click", function(e) {
+    if (e.target === this) closeCekFoto();
+  });
