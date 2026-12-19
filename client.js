@@ -10,8 +10,11 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 
 let allMedia = [];
 let activeFilter = "all";
-
 let requestNumber = 0;
+
+// =====================================
+// MENGAMBIL DATA DARI GOOGLE APPS SCRIPT
+// =====================================
 
 function loadClientGallery(name) {
   return new Promise((resolve, reject) => {
@@ -26,8 +29,8 @@ function loadClientGallery(name) {
 
     function finish() {
       if (finished) return;
-      finished = true;
 
+      finished = true;
       clearTimeout(timeout);
       delete window[callbackName];
       script.remove();
@@ -53,6 +56,10 @@ function loadClientGallery(name) {
   });
 }
 
+// =====================================
+// MENAMPILKAN FOTO DAN VIDEO
+// =====================================
+
 function renderGallery() {
   gallery.innerHTML = "";
 
@@ -61,12 +68,20 @@ function renderGallery() {
     return item.type === activeFilter;
   });
 
+  if (filteredMedia.length === 0) {
+    gallery.textContent =
+      "Tidak ada media dalam kategori ini.";
+    return;
+  }
+
   filteredMedia.forEach(item => {
     const card = document.createElement("div");
     card.className = "media-card";
 
+    // TAMPILAN FOTO
     if (item.type === "image") {
       const img = document.createElement("img");
+
       img.src = item.url;
       img.alt = item.name;
       img.loading = "lazy";
@@ -77,9 +92,12 @@ function renderGallery() {
       });
 
       card.appendChild(img);
+    }
 
-    } else if (item.type === "video") {
+    // TAMPILAN VIDEO
+    else if (item.type === "video") {
       const frame = document.createElement("iframe");
+
       frame.src = item.previewUrl;
       frame.title = item.name;
       frame.allow = "autoplay; fullscreen; picture-in-picture";
@@ -96,20 +114,20 @@ function renderGallery() {
     card.appendChild(caption);
     gallery.appendChild(card);
   });
-
-  if (filteredMedia.length === 0) {
-    gallery.textContent = "Tidak ada media dalam kategori ini.";
-  }
 }
+
+// =====================================
+// FILTER ALL / FOTO / VIDEO
+// =====================================
 
 filterButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     activeFilter = btn.dataset.filter;
 
-    filterButtons.forEach(button => {
-      button.classList.toggle(
+    filterButtons.forEach(filterBtn => {
+      filterBtn.classList.toggle(
         "active",
-        button === btn
+        filterBtn === btn
       );
     });
 
@@ -117,14 +135,25 @@ filterButtons.forEach(btn => {
   });
 });
 
+// =====================================
+// PROSES PENCARIAN GALERI CLIENT
+// =====================================
+
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const name = document.getElementById("clientName").value.trim();
+  const name = document
+    .getElementById("clientName")
+    .value.trim();
+
   if (!name) return;
 
   gallery.innerHTML = "";
-  statusMessage.textContent = "Sedang mencari galeri Anda...";
+  allMedia = [];
+
+  statusMessage.textContent =
+    "Sedang mencari galeri Anda...";
+
   button.disabled = true;
 
   try {
@@ -136,54 +165,37 @@ form.addEventListener("submit", async function(e) {
       return;
     }
 
+    // SIMPAN DATA MEDIA
     allMedia = data.media || [];
-activeFilter = "all";
+    activeFilter = "all";
 
-filterButtons.forEach(btn => {
-  btn.classList.toggle(
-    "active",
-    btn.dataset.filter === "all"
-  );
-});
+    // AKTIFKAN FILTER ALL
+    filterButtons.forEach(btn => {
+      btn.classList.toggle(
+        "active",
+        btn.dataset.filter === "all"
+      );
+    });
 
+    // JUDUL DAN JUMLAH MEDIA
     document.getElementById("galleryTitle").textContent =
       data.client.toUpperCase();
 
     document.getElementById("photoCount").textContent =
       `${data.totalPhotos} FOTO · ${data.totalVideos} VIDEO`;
 
-    if (media.length === 0) {
+    // PERIKSA MEDIA
+    if (allMedia.length === 0) {
       statusMessage.textContent =
         "Folder ditemukan, tetapi belum ada foto atau video.";
       return;
     }
 
     statusMessage.textContent =
-      `Galeri berhasil ditemukan: ${media.length} file media.`;
+      `Galeri berhasil ditemukan: ${allMedia.length} file media.`;
 
+    // TAMPILKAN SEMUA MEDIA
     renderGallery();
-
-        card.appendChild(img);
-
-      } else if (item.type === "video") {
-        const frame = document.createElement("iframe");
-
-        frame.src = item.previewUrl;
-        frame.title = item.name;
-        frame.allow = "autoplay; fullscreen; picture-in-picture";
-        frame.allowFullscreen = true;
-        frame.loading = "lazy";
-
-        card.appendChild(frame);
-      }
-
-      const caption = document.createElement("p");
-      caption.className = "media-caption";
-      caption.textContent = item.name;
-
-      card.appendChild(caption);
-      gallery.appendChild(card);
-    });
 
   } catch (error) {
     console.error("Client Gallery:", error);
@@ -195,6 +207,10 @@ filterButtons.forEach(btn => {
     button.disabled = false;
   }
 });
+
+// =====================================
+// TUTUP FOTO LAYAR PENUH
+// =====================================
 
 document.getElementById("closeViewer").addEventListener("click", () => {
   document.getElementById("photoViewer").classList.remove("active");
