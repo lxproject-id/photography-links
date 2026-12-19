@@ -662,7 +662,7 @@ footer {
   .media-select-input {
     opacity: 0.15;
     background: transparent;
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 1);
   }
 
   .media-select-input:checked {
