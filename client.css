@@ -1,5 +1,5 @@
 
-/* GALERI MEDIA */
+/* GALERI MEDIA */ 
 .photo-gallery {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
