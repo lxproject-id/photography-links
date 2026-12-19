@@ -621,3 +621,27 @@ footer {
   }
 }
 
+/* UKURAN CHECKBOX PADA HP */
+
+@media (max-width: 600px) {
+  .media-select {
+    width: 25px;
+    height: 25px;
+    top: 7px;
+    left: 7px;
+    border-radius: 5px;
+  }
+
+  .media-select-input {
+    width: 15px;
+    height: 15px;
+  }
+
+  .media-select-input:checked::after {
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+  }
+}
+
