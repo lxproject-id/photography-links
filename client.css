@@ -548,6 +548,7 @@ footer {
   position: relative;
 }
 
+
 .media-select {
   position: absolute;
   top: 10px;
@@ -558,8 +559,11 @@ footer {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 5px;
-  background: rgba(10, 15, 20, 0.85);
+  border-radius: 6px;
+  background: rgba(16, 19, 24, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   cursor: pointer;
 }
 
@@ -569,6 +573,7 @@ footer {
   accent-color: #52D69A;
   cursor: pointer;
 }
+
 
 @media (max-width: 600px) {
   .download-toolbar {
