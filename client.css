@@ -171,8 +171,8 @@ footer {
 /* Gallery media layout */
 .photo-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .media-card {
@@ -180,7 +180,7 @@ footer {
   overflow: hidden;
   background: #1d232b;
   border: 1px solid #303944;
-  border-radius: 10px;
+  border-radius: 9px;
 }
 
 .media-card img,
@@ -199,52 +199,29 @@ footer {
 
 .media-caption {
   margin: 0;
-  padding: 9px 11px;
+  padding: 7px 9px;
   color: #c4ccd5;
-  font-size: 12px;
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
+/* Tablet */
+@media (max-width: 900px) {
   .photo-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
 }
 
-.gallery-filters {
-  display: flex;
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.filter-btn {
-  padding: 9px 22px;
-  border: 1px solid #303944;
-  border-radius: 7px;
-  background: #1d232b;
-  color: #aeb8c4;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  color: #52D69A;
-  border-color: #52D69A;
-  box-shadow: 0 0 12px rgba(82,214,154,.2);
-}
-
+/* Smartphone */
 @media (max-width: 600px) {
-  .gallery-filters {
-    gap: 7px;
+  .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
   }
 
-  .filter-btn {
-    flex: 1;
-    padding: 10px 8px;
+  .media-caption {
+    font-size: 10px;
+    padding: 7px;
   }
 }
