@@ -1,8 +1,193 @@
 
-/* GALERI MEDIA */ 
+/* =====================================
+   LX PROJECT - CLIENT GALLERY
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #101318;
+  color: #e8edf2;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.client-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 25px 35px;
+}
+
+/* HEADER */
+
+.client-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 25px;
+  border-bottom: 1px solid #303944;
+}
+
+.brand {
+  color: #52D69A;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.client-header span {
+  color: #8995a3;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* PANEL AKSES CLIENT */
+
+.access-panel {
+  max-width: 600px;
+  margin: 55px auto 65px;
+  text-align: center;
+  padding: 35px 25px;
+  background: #1d232b;
+  border: 1px solid #303944;
+  border-radius: 12px;
+}
+
+.access-panel h1 {
+  margin: 0 0 12px;
+  color: #f1f4f7;
+  font-size: 30px;
+}
+
+.access-panel p {
+  color: #aeb8c4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#clientForm {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+#clientName {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  color: #fff;
+  background: #101318;
+  border: 1px solid #394451;
+  border-radius: 7px;
+  outline: none;
+}
+
+#clientName:focus {
+  border-color: #52D69A;
+}
+
+#accessButton {
+  padding: 12px 20px;
+  color: #101318;
+  background: #52D69A;
+  border: none;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+#accessButton:hover {
+  background: #72e8b1;
+  box-shadow: 0 0 15px rgba(82,214,154,.25);
+}
+
+#accessButton:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+#statusMessage {
+  min-height: 20px;
+  margin-top: 18px;
+}
+
+/* GALLERY SECTION */
+
+.gallery-section {
+  width: 100%;
+  margin-top: 35px;
+}
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #303944;
+}
+
+.gallery-heading h2 {
+  margin: 0;
+  color: #f1f4f7;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+#photoCount {
+  color: #52D69A;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* FILTER BUTTONS */
+
+.gallery-filters {
+  display: flex;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.filter-btn {
+  padding: 9px 22px;
+  color: #aeb8c4;
+  background: #1d232b;
+  border: 1px solid #303944;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  color: #52D69A;
+  border-color: #52D69A;
+  box-shadow: 0 0 12px rgba(82,214,154,.2);
+}
+
+/* MEDIA GRID */
+
 .photo-gallery {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
   gap: 10px;
 }
 
@@ -14,30 +199,95 @@
   border-radius: 8px;
 }
 
-.media-card img,
-.media-card iframe {
+/* FOTO: RASIO ASLI, TANPA CROP */
+
+.media-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border: 0;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
   background: #080a0d;
 }
 
-.media-card img {
-  cursor: pointer;
+/* VIDEO: RASIO 3:2 */
+
+.media-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 0;
+  background: #080a0d;
 }
 
 .media-caption {
   margin: 0;
-  padding: 6px;
+  padding: 7px;
   color: #c4ccd5;
   font-size: 10px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
+/* PHOTO VIEWER - TERSEMBUNYI SAAT AWAL */
+
+.photo-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: rgba(0,0,0,.94);
+}
+
+.photo-viewer.active {
+  display: flex;
+}
+
+.photo-viewer img {
+  display: block;
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.close-viewer {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  color: #fff;
+  background: #252b34;
+  border: 1px solid #505b68;
+  border-radius: 50%;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 65px;
+  padding: 20px 0;
+  color: #788492;
+  border-top: 1px solid #303944;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
 /* TABLET: 6 KOLOM */
+
 @media (min-width: 601px) and (max-width: 1024px) {
+  .client-page {
+    padding: 22px;
+  }
+
   .photo-gallery {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 9px;
@@ -45,7 +295,62 @@
 }
 
 /* PONSEL: 4 KOLOM */
+
 @media (max-width: 600px) {
+  .client-page {
+    padding: 15px 10px;
+  }
+
+  .client-header {
+    padding-bottom: 18px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .client-header span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .access-panel {
+    margin: 30px auto 40px;
+    padding: 25px 15px;
+  }
+
+  .access-panel h1 {
+    font-size: 23px;
+  }
+
+  #clientForm {
+    flex-direction: column;
+  }
+
+  #accessButton {
+    width: 100%;
+    padding: 13px;
+  }
+
+  .gallery-heading h2 {
+    font-size: 14px;
+  }
+
+  #photoCount {
+    font-size: 9px;
+  }
+
+  .gallery-filters {
+    gap: 6px;
+    margin: 15px 0;
+  }
+
+  .filter-btn {
+    flex: 1;
+    padding: 10px 5px;
+    font-size: 10px;
+  }
+
   .photo-gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
@@ -58,5 +363,9 @@
   .media-caption {
     font-size: 9px;
     padding: 5px 4px;
+  }
+
+  .photo-viewer {
+    padding: 15px;
   }
 }
