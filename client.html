@@ -66,10 +66,26 @@
 
   </main>
 
-  <div id="photoViewer" class="photo-viewer">
-    <button id="closeViewer" class="close-viewer">×</button>
-    <img id="viewerImage" src="" alt="Foto Client">
+  
+<div id="photoViewer" class="photo-viewer">
+  <button id="closeViewer" class="viewer-close" aria-label="Tutup">
+    &times;
+  </button>
+
+  <button id="prevPhoto" class="viewer-nav viewer-prev" aria-label="Foto sebelumnya">
+    &#10094;
+  </button>
+
+  <div class="viewer-content">
+    <img id="viewerImage" src="" alt="Foto galeri">
+    <div id="viewerCounter" class="viewer-counter">1 / 1</div>
   </div>
+
+  <button id="nextPhoto" class="viewer-nav viewer-next" aria-label="Foto berikutnya">
+    &#10095;
+  </button>
+</div>
+
 
   <script src="client.js?v=3"></script>
 </body>
