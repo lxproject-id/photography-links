@@ -645,3 +645,30 @@ footer {
   }
 }
 
+/* CHECKBOX LEBIH TRANSPARAN PADA HP */
+
+@media (max-width: 600px) {
+  .media-select {
+    width: 25px;
+    height: 25px;
+    top: 7px;
+    left: 7px;
+    background: rgba(16, 19, 24, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .media-select-input {
+    opacity: 0.15;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .media-select-input:checked {
+    opacity: 1;
+    background: rgba(82, 214, 154, 0.15);
+    border-color: rgba(82, 214, 154, 0.8);
+  }
+}
+
