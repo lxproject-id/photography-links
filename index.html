@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242424">
+  <title>Photography | Link</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <!-- Ganti assets/profile.jpg dengan foto portrait Anda -->
+      <img class="hero-photo" src="assets/profile.jpg" alt="Foto fotografer"
+           onerror="this.src='assets/profile-placeholder.svg'">
+      <div class="hero-shade"></div>
+      <button class="round top-left" aria-label="Tentang halaman">✦</button>
+      <a class="round top-right" href="#links" aria-label="Lihat tautan">↗</a>
+      <div class="identity">
+        <h1>YOUR NAME</h1>
+        <p>A taste for adventure</p>
+        <span>Photographer · Visual storyteller</span>
+      </div>
+      <nav class="socials" aria-label="Media sosial">
+        <!-- Ganti # dengan URL akun sosial media Anda -->
+        <a href="#" aria-label="Instagram" title="Instagram" class="social instagram">◎</a>
+        <a href="#" aria-label="WhatsApp" title="WhatsApp" class="social whatsapp">◉</a>
+        <a href="#" aria-label="TikTok" title="TikTok" class="social tiktok">♪</a>
+        <a href="#" aria-label="Facebook" title="Facebook" class="social facebook">f</a>
+      </nav>
+    </section>
+
+    <section class="slideshow" aria-label="Kolase foto pilihan">
+      <div class="slides">
+        <!-- Masukkan foto Anda ke assets/photos dengan nama berikut -->
+        <img class="slide active" src="assets/photos/photo-1.jpg" alt="Karya fotografi 1">
+        <img class="slide" src="assets/photos/photo-2.jpg" alt="Karya fotografi 2">
+        <img class="slide" src="assets/photos/photo-3.jpg" alt="Karya fotografi 3">
+        <img class="slide" src="assets/photos/photo-4.jpg" alt="Karya fotografi 4">
+        <div class="slide-shade"></div>
+        <div class="slide-caption">
+          <span class="eyebrow">PHOTO STORIES</span>
+          <strong>Moments worth keeping.</strong>
+        </div>
+        <div class="slide-count">PHOTO COLLECTION</div>
+        <div class="dots" aria-label="Navigasi slide">
+          <button class="dot active" aria-label="Foto 1"></button>
+          <button class="dot" aria-label="Foto 2"></button>
+          <button class="dot" aria-label="Foto 3"></button>
+          <button class="dot" aria-label="Foto 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions" id="links">
+      <!-- Ganti URL dengan link galeri / halaman pencarian foto Anda -->
+      <a class="pill" href="https://example.com/cek-foto" target="_blank" rel="noopener">
+        <span class="pill-icon">●</span><span>Cek foto anda</span><span class="more">⋮</span>
+      </a>
+      <!-- Ganti nomor WhatsApp: kode negara + nomor, tanpa + atau spasi -->
+      <a class="pill" href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+        <span class="pill-icon">▣</span><span>Hubungi saya</span><span class="more">⋮</span>
+      </a>
+    </section>
+    <footer>© <span id="year"></span> YOUR NAME</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
