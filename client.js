@@ -1,3 +1,4 @@
+
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyAygvPOs2WGH2SM1Iv0KBGQT7R-Ffz3mhAkxZbDG5tS68ghGBgeTSYeUxUt1RElwXt/exec";
 
@@ -6,11 +7,52 @@ const gallery = document.getElementById("photoGallery");
 const statusMessage = document.getElementById("statusMessage");
 const button = document.getElementById("accessButton");
 
-form.addEventListener("submit", async function (e) {
+let requestNumber = 0;
+
+function loadClientGallery(name) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "lxGalleryCallback" + (++requestNumber);
+    const script = document.createElement("script");
+    let finished = false;
+
+    const timeout = setTimeout(() => {
+      finish();
+      reject(new Error("Waktu tunggu server habis."));
+    }, 30000);
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = function(data) {
+      finish();
+      resolve(data);
+    };
+
+    script.onerror = function() {
+      finish();
+      reject(new Error("Gagal memuat respons Apps Script."));
+    };
+
+    script.src =
+      SCRIPT_URL +
+      "?name=" + encodeURIComponent(name) +
+      "&callback=" + callbackName +
+      "&_=" + Date.now();
+
+    document.body.appendChild(script);
+  });
+}
+
+form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const name = document.getElementById("clientName").value.trim();
-
   if (!name) return;
 
   gallery.innerHTML = "";
@@ -18,15 +60,7 @@ form.addEventListener("submit", async function (e) {
   button.disabled = true;
 
   try {
-    const response = await fetch(
-      SCRIPT_URL + "?name=" + encodeURIComponent(name)
-    );
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
+    const data = await loadClientGallery(name);
 
     if (!data.success) {
       statusMessage.textContent =
@@ -70,16 +104,15 @@ form.addEventListener("submit", async function (e) {
         card.appendChild(img);
 
       } else if (item.type === "video") {
-        const videoFrame = document.createElement("iframe");
+        const frame = document.createElement("iframe");
 
-        videoFrame.src = item.previewUrl;
-        videoFrame.title = item.name;
-        videoFrame.allow =
-          "autoplay; fullscreen; picture-in-picture";
-        videoFrame.allowFullscreen = true;
-        videoFrame.loading = "lazy";
+        frame.src = item.previewUrl;
+        frame.title = item.name;
+        frame.allow = "autoplay; fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.loading = "lazy";
 
-        card.appendChild(videoFrame);
+        card.appendChild(frame);
       }
 
       const caption = document.createElement("p");
@@ -91,10 +124,11 @@ form.addEventListener("submit", async function (e) {
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("Client Gallery:", error);
 
     statusMessage.textContent =
-      "Gagal menghubungi server. Periksa koneksi atau konfigurasi Apps Script.";
+      "Gagal menghubungi server: " + error.message;
+
   } finally {
     button.disabled = false;
   }
