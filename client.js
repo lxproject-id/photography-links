@@ -8,9 +8,22 @@ const statusMessage = document.getElementById("statusMessage");
 const button = document.getElementById("accessButton");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
+const photoViewer = document.getElementById("photoViewer");
+const viewerImage = document.getElementById("viewerImage");
+const viewerCounter = document.getElementById("viewerCounter");
+const closeViewer = document.getElementById("closeViewer");
+const prevPhoto = document.getElementById("prevPhoto");
+const nextPhoto = document.getElementById("nextPhoto");
+
 let allMedia = [];
 let activeFilter = "all";
 let requestNumber = 0;
+
+// DATA SLIDESHOW
+let slideshowPhotos = [];
+let currentPhotoIndex = 0;
+let touchStartX = 0;
+let touchStartY = 0;
 
 // ===================================
 // MENGAMBIL DATA DARI GOOGLE APPS SCRIPT
@@ -56,6 +69,92 @@ function loadClientGallery(name) {
 }
 
 // ===================================
+// DATA FOTO UNTUK SLIDESHOW
+// ===================================
+
+function getFilteredPhotos() {
+  return allMedia.filter(item => {
+    return item.type === "image" &&
+      (activeFilter === "all" || activeFilter === "image");
+  });
+}
+
+// ===================================
+// MEMBUKA SLIDESHOW
+// ===================================
+
+function openSlideshow(index) {
+  slideshowPhotos = getFilteredPhotos();
+
+  if (slideshowPhotos.length === 0) return;
+
+  currentPhotoIndex = index;
+  showCurrentPhoto();
+
+  photoViewer.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+// ===================================
+// MENAMPILKAN FOTO AKTIF
+// ===================================
+
+function showCurrentPhoto() {
+  if (!slideshowPhotos.length) return;
+
+  const photo = slideshowPhotos[currentPhotoIndex];
+
+  viewerImage.src = photo.url;
+  viewerImage.alt = photo.name;
+
+  viewerCounter.textContent =
+    `${currentPhotoIndex + 1} / ${slideshowPhotos.length}`;
+
+  prevPhoto.disabled = slideshowPhotos.length <= 1;
+  nextPhoto.disabled = slideshowPhotos.length <= 1;
+}
+
+// ===================================
+// FOTO SEBELUMNYA
+// ===================================
+
+function showPreviousPhoto() {
+  if (slideshowPhotos.length <= 1) return;
+
+  currentPhotoIndex =
+    (currentPhotoIndex - 1 + slideshowPhotos.length) %
+    slideshowPhotos.length;
+
+  showCurrentPhoto();
+}
+
+// ===================================
+// FOTO BERIKUTNYA
+// ===================================
+
+function showNextPhoto() {
+  if (slideshowPhotos.length <= 1) return;
+
+  currentPhotoIndex =
+    (currentPhotoIndex + 1) % slideshowPhotos.length;
+
+  showCurrentPhoto();
+}
+
+// ===================================
+// MENUTUP SLIDESHOW
+// ===================================
+
+function closeSlideshow() {
+  photoViewer.classList.remove("active");
+  viewerImage.src = "";
+  document.body.style.overflow = "";
+
+  slideshowPhotos = [];
+  currentPhotoIndex = 0;
+}
+
+// ===================================
 // MENAMPILKAN FOTO DAN VIDEO
 // ===================================
 
@@ -72,6 +171,8 @@ function renderGallery() {
     return;
   }
 
+  let photoIndex = 0;
+
   filteredMedia.forEach(item => {
     const card = document.createElement("div");
     card.className = "media-card";
@@ -83,9 +184,10 @@ function renderGallery() {
       img.alt = item.name;
       img.loading = "lazy";
 
+      const index = photoIndex++;
+
       img.addEventListener("click", () => {
-        document.getElementById("viewerImage").src = item.url;
-        document.getElementById("photoViewer").classList.add("active");
+        openSlideshow(index);
       });
 
       card.appendChild(img);
@@ -117,6 +219,8 @@ function renderGallery() {
 
 filterButtons.forEach(btn => {
   btn.addEventListener("click", () => {
+    closeSlideshow();
+
     activeFilter = btn.dataset.filter;
 
     filterButtons.forEach(button => {
@@ -140,6 +244,8 @@ form.addEventListener("submit", async function(e) {
   const name = document.getElementById("clientName").value.trim();
 
   if (!name) return;
+
+  closeSlideshow();
 
   gallery.innerHTML = "";
   allMedia = [];
@@ -195,17 +301,67 @@ form.addEventListener("submit", async function(e) {
 });
 
 // ===================================
-// PENUTUP FOTO LAYAR PENUH
+// KONTROL SLIDESHOW
 // ===================================
 
-document.getElementById("closeViewer").addEventListener("click", () => {
-  document.getElementById("photoViewer").classList.remove("active");
-  document.getElementById("viewerImage").src = "";
-});
+closeViewer.addEventListener("click", closeSlideshow);
 
-document.getElementById("photoViewer").addEventListener("click", e => {
-  if (e.target.id === "photoViewer") {
-    document.getElementById("photoViewer").classList.remove("active");
-    document.getElementById("viewerImage").src = "";
+prevPhoto.addEventListener("click", showPreviousPhoto);
+
+nextPhoto.addEventListener("click", showNextPhoto);
+
+// Klik area gelap untuk menutup
+photoViewer.addEventListener("click", e => {
+  if (e.target === photoViewer) {
+    closeSlideshow();
   }
 });
+
+// ===================================
+// NAVIGASI KEYBOARD
+// ===================================
+
+document.addEventListener("keydown", e => {
+  if (!photoViewer.classList.contains("active")) return;
+
+  if (e.key === "ArrowLeft") {
+    showPreviousPhoto();
+  }
+
+  if (e.key === "ArrowRight") {
+    showNextPhoto();
+  }
+
+  if (e.key === "Escape") {
+    closeSlideshow();
+  }
+});
+
+// ===================================
+// NAVIGASI SWIPE HP
+// ===================================
+
+photoViewer.addEventListener("touchstart", e => {
+  if (!photoViewer.classList.contains("active")) return;
+
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+photoViewer.addEventListener("touchend", e => {
+  if (!photoViewer.classList.contains("active")) return;
+
+  const touchEndX = e.changedTouches[0].screenX;
+  const touchEndY = e.changedTouches[0].screenY;
+
+  const diffX = touchEndX - touchStartX;
+  const diffY = touchEndY - touchStartY;
+
+  if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
+    if (diffX < 0) {
+      showNextPhoto();
+    } else {
+      showPreviousPhoto();
+    }
+  }
+}, { passive: true });
