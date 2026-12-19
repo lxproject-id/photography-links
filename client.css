@@ -1,0 +1,170 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101318;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.client-page {
+  width: min(100% - 36px, 1100px);
+  margin: auto;
+}
+
+.client-header {
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #303944;
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.client-header span {
+  color: #52d69a;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.access-panel {
+  max-width: 480px;
+  margin: 65px auto;
+  text-align: center;
+}
+
+.access-panel h1 {
+  font-size: 29px;
+}
+
+.access-panel p {
+  color: #a5afbc;
+  font-size: 14px;
+}
+
+#clientForm {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+#clientName {
+  padding: 16px;
+  background: #1d232b;
+  border: 1px solid #39434e;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+#clientName:focus {
+  border-color: #52d69a;
+}
+
+#accessButton {
+  padding: 16px;
+  background: #267b5b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#accessButton:hover {
+  background: #31966f;
+}
+
+.gallery-section {
+  margin-top: 50px;
+}
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gallery-heading h2 {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+#photoCount {
+  color: #52d69a;
+  font-size: 13px;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.photo-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.95);
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.photo-viewer.active {
+  display: flex;
+}
+
+.photo-viewer img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.close-viewer {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+footer {
+  margin: 60px 0 25px;
+  text-align: center;
+  color: #8995a3;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .client-header span {
+    font-size: 9px;
+  }
+}
