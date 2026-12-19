@@ -211,3 +211,40 @@ footer {
     gap: 10px;
   }
 }
+
+.gallery-filters {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filter-btn {
+  padding: 9px 22px;
+  border: 1px solid #303944;
+  border-radius: 7px;
+  background: #1d232b;
+  color: #aeb8c4;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  color: #52D69A;
+  border-color: #52D69A;
+  box-shadow: 0 0 12px rgba(82,214,154,.2);
+}
+
+@media (max-width: 600px) {
+  .gallery-filters {
+    gap: 7px;
+  }
+
+  .filter-btn {
+    flex: 1;
+    padding: 10px 8px;
+  }
+}
